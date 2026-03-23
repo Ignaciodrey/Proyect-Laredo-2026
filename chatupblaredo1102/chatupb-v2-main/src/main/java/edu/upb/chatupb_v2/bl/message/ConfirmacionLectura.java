@@ -2,31 +2,26 @@ package edu.upb.chatupb_v2.bl.message;
 import java.util.regex.Pattern;
 
 public class ConfirmacionLectura extends Message {
-    private String idUser;
-    private String idRun;    // Este será el ID del mensaje que se está confirmando
-    private String mensaje;  // Texto adicional requerido por tu protocolo
+    private String idMensaje;
 
-    public ConfirmacionLectura(String idUser, String idRun, String mensaje) {
-        super("012");
-        this.idUser = idUser;
-        this.idRun = idRun;
-        this.mensaje = mensaje;
+    public ConfirmacionLectura(String idMensaje) {
+        super("008");
+        this.idMensaje = idMensaje;
     }
 
     public static ConfirmacionLectura parse(String trama) {
-        String[] split = trama.split(Pattern.quote("|"), 4);
-        String u = (split.length > 1) ? split[1] : "ID";
-        String r = (split.length > 2) ? split[2] : "ID_RUN";
-        String m = (split.length > 3) ? split[3] : "Leido";
-        return new ConfirmacionLectura(u, r, m);
+        // Trama esperada: 008|Id_Mensaje
+        String[] split = trama.split(Pattern.quote("|"));
+        String id = (split.length > 1) ? split[1] : "ID_Msg";
+        return new ConfirmacionLectura(id);
     }
 
     @Override
     public String generarTrama() {
-        return "012|" + idUser + "|" + idRun + "|" + mensaje;
+        return "008|" + idMensaje;
     }
 
     public String getIdMensaje() {
-        return idRun;
+        return idMensaje;
     }
 }

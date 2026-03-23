@@ -9,10 +9,10 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ContactDao {
+public class ContactDao implements IContactDao {
 
-    public static void createTable() {
-
+    @Override
+    public void createTable() {
         Connection conn = ConnectionDB.getInstance();
         if (conn == null) return;
 
@@ -24,7 +24,8 @@ public class ContactDao {
         }
     }
 
-    public static void addOrUpdateContact(String ip, String nombre) {
+    @Override
+    public void addOrUpdateContact(String ip, String nombre) {
         Connection conn = ConnectionDB.getInstance();
         if (conn == null) return;
 
@@ -38,7 +39,8 @@ public class ContactDao {
         }
     }
 
-    public static List<Contact> getAllContacts() {
+    @Override
+    public List<Contact> getContacts() {
         List<Contact> contactos = new ArrayList<>();
         Connection conn = ConnectionDB.getInstance();
         if (conn == null) return contactos;
@@ -55,29 +57,23 @@ public class ContactDao {
         return contactos;
     }
 
-
-    public static String getContactNameByIp(String ip) {
+    @Override
+    public String getContactNameByIp(String ip) {
         String nombreReal = null;
-        String sql = "SELECT nombre FROM Contacts WHERE ip = ?";
-
-        // ¡CORRECCIÓN!: Ya no cerramos la conexión (conn), solo el Statement y el ResultSet
+        String sql = "SELECT nombre FROM contacts WHERE ip = ?";
         try {
-            java.sql.Connection conn = edu.upb.chatupb_v2.bl.db.ConnectionDB.getInstance();
-
-            try (java.sql.PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            Connection conn = ConnectionDB.getInstance();
+            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
                 pstmt.setString(1, ip);
-
-                try (java.sql.ResultSet rs = pstmt.executeQuery()) {
+                try (ResultSet rs = pstmt.executeQuery()) {
                     if (rs.next()) {
                         nombreReal = rs.getString("nombre");
                     }
                 }
             }
-        } catch (java.sql.SQLException e) {
+        } catch (SQLException e) {
             System.out.println("Error al buscar el nombre por IP: " + e.getMessage());
         }
-
         return nombreReal;
     }
-
 }

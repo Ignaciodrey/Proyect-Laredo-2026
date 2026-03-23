@@ -15,8 +15,8 @@ public class ChatServer extends Thread {
     public void run() {
         while (true) {
             try {
-                SocketClient socketClient = new SocketClient(this.server.accept());//
-                ChatMediator.getInstance().registrarClienteEntrante(socketClient);
+                SocketClient socketClient = new SocketClient(this.server.accept());
+                ChatMediator.getInstance().registrarNuevoCliente(socketClient);
             } catch (Exception e) {
                 e.printStackTrace();
             }

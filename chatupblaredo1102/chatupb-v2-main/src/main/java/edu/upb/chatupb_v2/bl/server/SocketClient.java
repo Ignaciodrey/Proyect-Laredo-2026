@@ -24,9 +24,9 @@ public class SocketClient extends Thread {
         inicializarFlujos();
     }
 
-    // Constructor CLIENTE (Cuando tú te conectas a ellos para invitar)
     public SocketClient(String ip) throws IOException {
-        this.socket = new Socket(ip, 1900);
+        this.socket = new Socket();
+        this.socket.connect(new java.net.InetSocketAddress(ip, 1900), 1500);
         this.esServidor = false;
         inicializarFlujos();
     }

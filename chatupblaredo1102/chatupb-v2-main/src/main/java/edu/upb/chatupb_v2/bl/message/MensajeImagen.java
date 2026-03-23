@@ -33,6 +33,7 @@ public class MensajeImagen extends Message {
 
     public String getBase64Image() { return base64Image; }
     public String getIdUsuario() { return idUsuario; }
+    public String getIdMensaje() { return idMensaje; }
 
     @Override
     public String generarTrama() {

@@ -27,9 +27,14 @@ public class MessageFactory {
             case "005": return AceptacionSaludo.parse(trama);
             case "006": return RechazoSaludo.parse(trama);
             case "007": return MensajeTexto.parse(trama);
-            case "012": return ConfirmacionLectura.parse(trama);
+            case "008": return ConfirmacionLectura.parse(trama);
+            case "009": return EliminarMensaje.parse(trama);
+            case "010": return Zumbido.parse(trama);
+            case "011": return FijarMensaje.parse(trama);
+            case "012": return MensajeUnico.parse(trama);
+            case "013": return CambioTema.parse(trama);
 
-            case "021": return MensajeImagen.parse(trama); // ¡AQUÍ ESTÁ LA MAGIA DE LA IMAGEN!
+            case "021": return MensajeImagen.parse(trama);
 
             default:
                 // Si la trama está irreconocible, no rompemos el programa, solo devolvemos nulo

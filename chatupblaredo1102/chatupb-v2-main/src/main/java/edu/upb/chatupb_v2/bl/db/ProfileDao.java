@@ -5,7 +5,6 @@ import java.sql.*;
 public class ProfileDao {
 
     public static void createTable() {
-        // Creamos una tabla pequeñita solo para guardar tu perfil
         String sql = "CREATE TABLE IF NOT EXISTS profile (" +
                 "id INTEGER PRIMARY KEY, " +
                 "mi_nombre TEXT);";
@@ -17,7 +16,7 @@ public class ProfileDao {
     }
 
     public static void saveName(String name) {
-        // 'INSERT OR REPLACE' asegura que siempre actualicemos el id 1 sin duplicar filas
+        // ¡AQUÍ ESTABA EL ERROR! Ahora inserta en el id = 1
         String sql = "INSERT OR REPLACE INTO profile (id, mi_nombre) VALUES (1, ?)";
         try (PreparedStatement pstmt = ConnectionDB.getInstance().prepareStatement(sql)) {
             pstmt.setString(1, name);
@@ -28,6 +27,7 @@ public class ProfileDao {
     }
 
     public static String getName() {
+        // Busca en el id = 1
         String sql = "SELECT mi_nombre FROM profile WHERE id = 1";
         try (Statement stmt = ConnectionDB.getInstance().createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
@@ -37,6 +37,6 @@ public class ProfileDao {
         } catch (SQLException e) {
             System.err.println("Error al obtener el nombre: " + e.getMessage());
         }
-        return null; // Retorna null si la base de datos está vacía
+        return null;
     }
 }
